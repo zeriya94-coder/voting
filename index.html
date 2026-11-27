@@ -87,6 +87,11 @@ input::placeholder,textarea::placeholder{color:#8C7FB0}
 .status{font-weight:800;padding:4px 14px;border:var(--garis);border-radius:999px}
 .status.buka{background:var(--hijau);color:#fff}.status.tutup{background:var(--ungu-lembut)}
 .jml{font-family:var(--display);font-size:34px;line-height:1}
+.kira-grid{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:stretch;margin-top:12px}
+.kira-kotak{border:var(--garis);border-radius:10px;padding:10px 14px;background:var(--kuning-lembut);display:flex;flex-direction:column;gap:2px;font-weight:800}
+.kira-kotak .jml{font-size:52px}
+.kira-refresh{display:flex;flex-direction:column;justify-content:center;gap:6px;max-width:260px}
+@media (max-width:640px){.kira-grid{grid-template-columns:1fr 1fr}.kira-refresh{grid-column:1/-1;max-width:none}}
 .lbl{display:block;font-weight:800;margin:14px 0 6px}
 .nota{font-size:15px;font-weight:600;color:#6B5A96;margin-top:6px}
 .link{background:var(--ungu-lembut);border:2px dashed var(--dakwat);border-radius:8px;padding:8px 10px;font-size:15px;word-break:break-all;flex:1 1 260px}
@@ -406,8 +411,9 @@ function renderAdmin(d){
   const teks=d.calon.map(c=>c.nama+', '+c.jantina).join('\n');
   app.innerHTML='<div class="wrap"><h1 class="tajuk" style="margin-bottom:18px">Panel tukang tilik</h1>'+
   '<section class="panel"><h2>Status undian</h2><div class="rowf"><span class="status" id="st"></span>'+
-   '<span class="jml" id="png">'+(d.pengundi||0)+'</span><span style="font-weight:800">peserta bertuah dah mengundi</span>'+
-   '<span class="jml" id="jml" style="margin-left:8px">'+d.jumlah+'</span><span style="font-weight:800">pangkah dalam peti</span><button class="btn" id="seg">Kemas kini</button></div>'+
+   '</div><div class="kira-grid"><div class="kira-kotak"><span class="jml" id="png">'+(d.pengundi||0)+'</span><span>peserta bertuah dah mengundi</span></div>'+
+   '<div class="kira-kotak"><span class="jml" id="jml">'+d.jumlah+'</span><span>pangkah dalam peti</span></div>'+
+   '<div class="kira-refresh"><button class="btn utama besar" id="seg">🔄 Refresh undi</button><span class="nota" id="masa">Auto-refresh setiap 10 saat</span></div></div>'+
    '<div class="rowf" style="margin-top:14px"><label for="maks" style="font-weight:800">Setiap peserta bertuah boleh pangkah</label>'+
    '<input id="maks" type="number" min="1" max="20" value="'+(d.maks||5)+'" style="width:90px"><span style="font-weight:800">nama</span><button class="btn" id="simpanMaks">Simpan had</button></div>'+
    '<div class="rowf" style="margin-top:14px"><button class="btn hantar" id="buka">Buka undian</button><button class="btn" id="tutup">Tutup undian</button>'+
@@ -422,7 +428,13 @@ function renderAdmin(d){
   const st=r=>{$('#st').className='status '+(r.buka?'buka':'tutup');$('#st').textContent=r.buka?'Dibuka':'Ditutup';$('#jml').textContent=r.jumlah;if(r.pengundi!==undefined)$('#png').textContent=r.pengundi;};
   st(d);
   $('#simpanMaks').onclick=async()=>{try{const r=await api('adminSetMaks',PIN,$('#maks').value);st(r);toast('Had disimpan: '+r.maks+' nama setiap peserta bertuah');}catch(e){toast(errMsg(e));}};
-  $('#seg').onclick=async()=>st(await api('getTotal'));
+  const segar=async(manual)=>{const b=$('#seg');if(!b)return;
+    if(manual){b.disabled=true;b.textContent='⏳ Mengira…';}
+    try{st(await api('getTotal'));$('#masa').textContent='Dikemas kini pada '+new Date().toLocaleTimeString('ms-MY')+'. Auto-refresh setiap 10 saat.';}
+    catch(e){if(manual)toast(errMsg(e));}
+    if(manual){b.disabled=false;b.textContent='🔄 Refresh undi';}};
+  $('#seg').onclick=()=>segar(true);
+  clearInterval(window.autoSegar);window.autoSegar=setInterval(()=>{if(document.visibilityState==='visible')segar(false);},10000);
   $('#buka').onclick=async()=>{st(await api('adminSetOpen',PIN,true));toast('Undian dibuka');};
   $('#tutup').onclick=async()=>{st(await api('adminSetOpen',PIN,false));toast('Undian ditutup');};
   $('#reset').onclick=async()=>{if(!confirm('Kosongkan semua undi? Semua peranti boleh mengundi semula.'))return;st(await api('adminReset',PIN));toast('Semua undi dikosongkan');};
