@@ -127,7 +127,8 @@ body.malam .misteri .muka{box-shadow:8px 8px 0 #000}
 body.malam .tempat{background:var(--kuning);color:var(--dakwat)}
 
 /* papan pemenang terkumpul */
-.papan{display:flex;gap:1vw;justify-content:center;width:min(1150px,96vw)}
+.papan{display:flex;gap:1vw;justify-content:center;width:min(1150px,96vw);min-height:clamp(42px,7.5vh,72px)}
+.papan .ptk{flex:0 1 220px}.papan .ptk.juara{flex-basis:280px}
 .ptk{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:.6vw;background:#fff;border:3px solid var(--dakwat);border-radius:10px;box-shadow:4px 4px 0 var(--dakwat);padding:.6vh .7vw;color:var(--dakwat);text-align:left}
 .ptk.juara{flex-grow:1.35}
 .ptk .no{font-family:var(--display);font-size:clamp(14px,2.5vh,24px);white-space:nowrap}
@@ -424,11 +425,11 @@ function renderAdmin(d){
 
 /* ================= PROJEKTOR: PETI UNDI & SURPRISE ================= */
 let pollT=null,PAPAN=[],TERDEDAH={};
-function papanHtml(kini){
-  if(PAPAN.length<2)return '';
-  return '<div class="papan" id="papan">'+PAPAN.map(pl=>{
+function papanHtml(){
+  // hanya pemenang yang SUDAH didedahkan, ikut turutan dedah (5, 4, 3, 2, Juara)
+  const sudah=PAPAN.filter(pl=>TERDEDAH[pl.no]);
+  return '<div class="papan" id="papan">'+sudah.map(pl=>{
     const lab=pl.no===1?'Juara':'Ke-'+pl.no,s=TERDEDAH[pl.no],j=pl.no===1?' juara':'';
-    if(!s)return '<div class="ptk kosong-s'+j+(pl.no===kini?' kini':'')+'"><span class="no">'+lab+'</span><span class="nm">?</span></div>';
     return '<div class="ptk'+j+'" id="ptk'+pl.no+'"><span class="no">'+lab+'</span><span class="foto">'+avatar(s[0].jantina,s[0].nama)+'</span><span class="nm">'+esc(s.map(x=>x.nama).join(' & '))+'</span></div>';
   }).join('')+'</div>';
 }
@@ -480,14 +481,14 @@ async function dedah(pl,pool,jumlah){
   app.innerHTML='<section class="pentas" id="stage"><div class="tempat">'+label+'</div>'+
    (isJuara?'<div class="mahkota hidden" id="mk" aria-hidden="true">👑</div>':'')+
    '<div class="misteri" id="mis"><div class="dalam"><div class="muka">'+misteriSvg()+'</div><div class="muka belakang" id="blk"></div></div></div>'+
-   '<div class="slip" id="slip"><div class="nama" id="nama">…</div><div class="petak">'+PANGKAH+'</div></div>'+
-   '<div class="undi-tag" id="ut" aria-live="polite"></div>'+papanHtml(pl.no)+'</section>';
+   '<div class="slip" id="slip"><div class="nama" id="nama">?</div><div class="petak">'+PANGKAH+'</div></div>'+
+   '<div class="undi-tag" id="ut" aria-live="polite"></div>'+papanHtml()+'</section>';
   const mis=$('#mis'),nama=$('#nama');
   await sleep(600);
   mis.classList.add('goncang');
-  const dur=KURANG_GERAK?300:(isJuara?6500:(pl.no>=4?3000:4000));let t=0,gap=45,last='';
-  while(t<dur){let x;do{x=pool[Math.floor(Math.random()*pool.length)].nama;}while(pool.length>1&&x===last);last=x;
-    nama.textContent=x;tick();if(isJuara)drum();await sleep(gap);t+=gap;gap=Math.min(420,gap*(t>dur*.6?1.18:1.04));}
+  const dur=KURANG_GERAK?300:(isJuara?6000:(pl.no>=4?3000:4000));let t=0,gap=110,i=0;
+  const tanda=['?','? ?','? ? ?'];
+  while(t<dur){nama.textContent=tanda[i++%3];drum();await sleep(gap);t+=gap;gap=Math.min(380,gap*1.05);}
   mis.classList.remove('goncang');
   if(isJuara){nama.textContent='Dan juaranya…';await sleep(1700);for(let i=0;i<18;i++){drum();await sleep(70);}}
   if(pl.c.length>1){
@@ -500,7 +501,7 @@ async function dedah(pl,pool,jumlah){
   }
   mis.classList.add('balik');$('#slip').classList.add('cop');hentak();
   TERDEDAH[pl.no]=pl.c;
-  const pp=$('#papan');if(pp){pp.outerHTML=papanHtml(null);const b=$('#ptk'+pl.no);if(b)b.classList.add('baru');}
+  const pp=$('#papan');if(pp){pp.outerHTML=papanHtml();const b=$('#ptk'+pl.no);if(b)b.classList.add('baru');}
   if(isJuara){$('#mk').classList.remove('hidden');fanfare(true);burst(240);setTimeout(()=>confetti(280),400);}
   else{fanfare(false);burst(110);}
   await sleep(1100);
