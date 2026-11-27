@@ -69,6 +69,10 @@ input::placeholder,textarea::placeholder{color:#8C7FB0}
 .sahkan p{font-weight:700;font-size:18px;flex:1 1 180px;max-width:420px}
 .sahkan b{color:var(--kuning);font-size:21px}
 .sahkan .btn{box-shadow:4px 4px 0 #000}
+.pilihan-saya{display:flex;flex:none}
+.pilihan-saya .foto{width:40px;height:40px;margin-left:-10px;border-radius:50%;background:#fff}
+.pilihan-saya .foto:first-child{margin-left:0}
+.kecil-nm{font-size:14px;font-weight:600;opacity:.9;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:380px}
 
 /* skrin mesej */
 .skrin{min-height:88vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:20px}
@@ -88,7 +92,7 @@ input::placeholder,textarea::placeholder{color:#8C7FB0}
 .link{background:var(--ungu-lembut);border:2px dashed var(--dakwat);border-radius:8px;padding:8px 10px;font-size:15px;word-break:break-all;flex:1 1 260px}
 
 /* ---- pentas projektor ---- */
-.pentas{height:100vh;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2vh;padding:3vh 3vw;text-align:center;overflow:hidden;position:relative;z-index:2}
+.pentas{height:100vh;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.8vh;padding:2.5vh 3vw;text-align:center;overflow:hidden;position:relative;z-index:2}
 .pentas .tajuk{font-size:clamp(28px,5.2vh,64px)}
 .peti{width:min(42vh,70vw)}
 .peti.goncang{animation:goncang .14s infinite}
@@ -100,7 +104,7 @@ input::placeholder,textarea::placeholder{color:#8C7FB0}
 .pilihan{display:flex;gap:10px;align-items:center;font-weight:800;font-size:clamp(16px,2.4vh,22px)}
 
 .tempat{font-family:var(--display);font-size:clamp(26px,5.5vh,60px);line-height:1;background:var(--dakwat);color:var(--kuning);padding:.25em .8em;border-radius:14px;box-shadow:6px 6px 0 #000}
-.misteri{width:min(36vh,60vw);aspect-ratio:1;perspective:1000px}
+.misteri{width:min(30vh,55vw);aspect-ratio:1;perspective:1000px}
 .misteri .dalam{position:relative;width:100%;height:100%;transition:transform 1s cubic-bezier(.3,1.5,.5,1);transform-style:preserve-3d}
 .misteri.balik .dalam{transform:rotateY(180deg)}
 .misteri .muka{position:absolute;inset:0;backface-visibility:hidden;border-radius:50%;overflow:hidden;border:6px solid var(--dakwat);box-shadow:8px 8px 0 var(--dakwat);background:#fff}
@@ -108,8 +112,8 @@ input::placeholder,textarea::placeholder{color:#8C7FB0}
 .misteri.goncang .dalam{animation:goncang .12s infinite}
 .slip{display:grid;grid-template-columns:1fr auto;align-items:center;gap:3vw;background:#fff;border:5px solid var(--dakwat);border-radius:8px;box-shadow:9px 9px 0 var(--dakwat);
   padding:1.4vh 1.6vw 1.4vh 3vw;width:min(900px,92vw)}
-.slip .nama{font-family:var(--display);font-size:clamp(30px,8vh,92px);line-height:1;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.slip .petak{width:clamp(60px,12vh,120px);height:clamp(60px,12vh,120px);border-width:5px}
+.slip .nama{font-family:var(--display);font-size:clamp(28px,7vh,84px);line-height:1;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.slip .petak{width:clamp(54px,10vh,104px);height:clamp(54px,10vh,104px);border-width:5px}
 .slip.cop .pangkah{animation:cop .4s cubic-bezier(.2,1.6,.4,1) both}
 .slip:not(.cop) .pangkah{display:none}
 .undi-tag{font-weight:800;font-size:clamp(20px,3.6vh,36px);min-height:1.4em}
@@ -121,6 +125,19 @@ body.malam .pentas{color:#fff}
 body.malam .slip{box-shadow:9px 9px 0 #000;color:var(--dakwat)}
 body.malam .misteri .muka{box-shadow:8px 8px 0 #000}
 body.malam .tempat{background:var(--kuning);color:var(--dakwat)}
+
+/* papan pemenang terkumpul */
+.papan{display:flex;gap:1vw;justify-content:center;width:min(1150px,96vw)}
+.ptk{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:.6vw;background:#fff;border:3px solid var(--dakwat);border-radius:10px;box-shadow:4px 4px 0 var(--dakwat);padding:.6vh .7vw;color:var(--dakwat);text-align:left}
+.ptk.juara{flex-grow:1.35}
+.ptk .no{font-family:var(--display);font-size:clamp(14px,2.5vh,24px);white-space:nowrap}
+.ptk .foto{width:clamp(30px,6vh,58px);height:clamp(30px,6vh,58px);flex:none}
+.ptk .nm{font-weight:800;font-size:clamp(13px,2.2vh,21px);line-height:1.1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ptk.kosong-s{background:rgba(255,255,255,.5);border-style:dashed;box-shadow:none}
+.ptk.kini{outline:4px solid var(--pink);outline-offset:3px}
+.ptk.baru{animation:cop .45s cubic-bezier(.2,1.6,.4,1) both}
+body.malam .ptk{box-shadow:4px 4px 0 #000}
+body.malam .ptk.kosong-s{background:rgba(255,255,255,.2);color:#fff;border-color:#fff}
 
 /* podium */
 .podium{display:flex;align-items:flex-end;justify-content:center;gap:1.5vw}
@@ -166,7 +183,7 @@ canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
    >>> TAMPAL PAUTAN WEB APP APPS SCRIPT DI SINI <<<
    (Deploy > Web app > salin URL yang berakhir dengan /exec)
    ===================================================== */
-const API_URL = 'https://script.google.com/macros/s/AKfycbzETW3uj7BemBMccjg9YLwYIR_cfsd3NN2EhuTf0E9haxzzPDc-pHbxsrCr1fcGdGan/exec';
+const API_URL = 'https://script.google.com/macros/s/AKfycbwT-t0YiaFdv3St8ssmfQ-aEK5Zyq_m8Ng1x625UhDbo49DUdAXdrIV1NABUg5EdCTG/exec';
 
 const PAGE = (new URLSearchParams(location.search).get('page')) || 'undi';
 const APP_URL = location.origin + location.pathname;   // pautan halaman GitHub ini
@@ -201,7 +218,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,KURANG_GERAK?Math.min(ms,150):ms));
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-function toast(msg){const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2800);}
+function toast(msg){const t=document.createElement('div');t.className='toast';if(document.querySelector('.sahkan.buka'))t.style.bottom=(document.querySelector('.sahkan').offsetHeight+16)+'px';t.setAttribute('role','status');t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2800);}
 function errMsg(e){return (e&&e.message)?e.message.replace(/^Error:\s*/,''):String(e);}
 
 /* ================= GRAFIK ================= */
@@ -293,15 +310,17 @@ function loop(){cx.clearRect(0,0,cv.width,cv.height);
   parts=parts.filter(p=>p.y<cv.height+40);if(parts.length)requestAnimationFrame(loop);else{confRun=false;cx.clearRect(0,0,cv.width,cv.height);}}
 
 /* ================= MURID: KERTAS UNDI ================= */
-let DATA=null,filter='S',q='',dipilih=null;
+let DATA=null,filter='S',q='',dipilih=[];
 function token(){let t=lsGet('undi_token');if(!t){t='T'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);lsSet('undi_token',t);}return t;}
+function MAKS(){return (DATA&&DATA.maks)||5;}
 async function pageUndi(){
   try{DATA=await api('getPublicData');}
   catch(e){return skrin('<div class="ilus">'+petiSvg('?')+'</div><h2>Halaman tak dapat dimuatkan</h2><p>'+esc(errMsg(e))+'</p><button class="btn utama" onclick="location.reload()">Muat semula</button>');}
   if(lsGet('undi_dah_'+DATA.sesi))return skrinSelesai(true);
   if(!DATA.buka)return skrin('<div class="ilus">'+petiSvg('TUTUP')+'</div><h2>Peti undi belum dibuka</h2><p>Tunggu guru buka undian, kemudian tekan Muat semula.</p><button class="btn utama" onclick="location.reload()">Muat semula</button>');
+  const m=MAKS();
   app.innerHTML='<div class="wrap"><h1 class="tajuk">'+esc(DATA.tajuk)+'</h1>'+
-   '<p class="arahan">Pangkah satu nama sahaja. Undi tak boleh ditukar selepas dihantar.</p>'+
+   '<p class="arahan">'+(m>1?'Pangkah sehingga '+m+' nama.':'Pangkah satu nama sahaja.')+' Undi tak boleh ditukar selepas dihantar.</p>'+
    '<div class="alat"><input id="cari" type="search" placeholder="Cari nama" aria-label="Cari nama" autocomplete="off">'+
    '<div class="tapis" role="group" aria-label="Tapis jantina"><button data-f="S" aria-pressed="true">Semua</button><button data-f="L" aria-pressed="false">Lelaki</button><button data-f="P" aria-pressed="false">Perempuan</button></div>'+
    '<span class="bil" id="bil"></span></div>'+
@@ -311,28 +330,42 @@ async function pageUndi(){
   $$('.tapis button').forEach(b=>b.onclick=()=>{filter=b.dataset.f;$$('.tapis button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderKertas();});
   renderKertas();
 }
+function terpilih(id){return dipilih.some(c=>c.id===id);}
 function renderKertas(){
   const list=DATA.calon.filter(c=>(filter==='S'||c.jantina===filter)&&(!q||c.nama.toLowerCase().indexOf(q)>-1));
   $('#bil').textContent=list.length+' nama';
-  $('#kertas').innerHTML=list.length?list.map(c=>'<button class="baris'+(dipilih&&dipilih.id===c.id?' pilih':'')+'" data-id="'+esc(c.id)+'" aria-pressed="'+(dipilih&&dipilih.id===c.id)+'">'+
-     '<span class="foto">'+avatar(c.jantina,c.nama)+'</span><span class="nm">'+esc(c.nama)+'</span><span class="petak">'+(dipilih&&dipilih.id===c.id?PANGKAH:'')+'</span></button>').join('')
+  $('#kertas').innerHTML=list.length?list.map(c=>{const on=terpilih(c.id);
+     return '<button class="baris'+(on?' pilih':'')+'" data-id="'+esc(c.id)+'" aria-pressed="'+on+'">'+
+     '<span class="foto">'+avatar(c.jantina,c.nama)+'</span><span class="nm">'+esc(c.nama)+'</span><span class="petak">'+(on?PANGKAH:'')+'</span></button>';}).join('')
     :'<div class="kosong">Tiada nama sepadan dengan “'+esc(q)+'”. Cuba ejaan lain.</div>';
-  $$('.baris').forEach(b=>b.onclick=()=>pilih(DATA.calon.find(c=>c.id===b.dataset.id)));
+  $$('.baris').forEach(b=>b.onclick=()=>togol(DATA.calon.find(c=>c.id===b.dataset.id)));
 }
-function pilih(c){
-  dipilih=c;pop();renderKertas();
-  const s=$('#sahkan');
-  s.innerHTML='<span class="foto">'+avatar(c.jantina,c.nama)+'</span><p>Pangkah untuk<br><b>'+esc(c.nama)+'</b></p>'+
-    '<button class="btn" id="batal">Batal</button><button class="btn hantar" id="hantar">Hantar undi</button>';
+function togol(c){
+  if(terpilih(c.id)){dipilih=dipilih.filter(x=>x.id!==c.id);}
+  else{
+    if(MAKS()===1)dipilih=[];
+    if(dipilih.length>=MAKS()){toast('Anda dah pangkah '+MAKS()+' nama. Tekan nama yang dipangkah untuk buang pangkah dulu.');return;}
+    dipilih.push(c);pop();
+  }
+  renderKertas();barSahkan();
+}
+function barSahkan(){
+  const s=$('#sahkan'),m=MAKS();
+  if(!dipilih.length){s.classList.remove('buka');return;}
+  s.innerHTML='<div class="pilihan-saya">'+dipilih.map(c=>'<span class="foto" title="'+esc(c.nama)+'">'+avatar(c.jantina,c.nama)+'</span>').join('')+'</div>'+
+    '<p><b>'+dipilih.length+' / '+m+'</b> nama dipangkah<br><span class="kecil-nm">'+esc(dipilih.map(c=>c.nama).join(', '))+'</span></p>'+
+    '<button class="btn" id="batal">Buang semua</button><button class="btn hantar" id="hantar">Hantar undi</button>';
   s.classList.add('buka');
-  $('#batal').onclick=()=>{dipilih=null;s.classList.remove('buka');renderKertas();};
+  $('#batal').onclick=()=>{dipilih=[];renderKertas();barSahkan();};
   $('#hantar').onclick=async()=>{
+    if(dipilih.length<m&&!confirm('Anda baru pangkah '+dipilih.length+' daripada '+m+' nama. Hantar undi sekarang?'))return;
     const b=$('#hantar');b.disabled=true;b.textContent='Menghantar…';$('#batal').disabled=true;
+    const balik=()=>{b.disabled=false;b.textContent='Hantar undi';$('#batal').disabled=false;};
     try{
-      const r=await api('castVote',c.id,token());
-      if(r.ok||r.dah){lsSet('undi_dah_'+DATA.sesi,'1');if(r.ok){fanfare(false);confetti(110);}skrinSelesai(r.dah);}
-      else{toast(r.msg);b.disabled=false;b.textContent='Hantar undi';$('#batal').disabled=false;if(/ditutup/.test(r.msg))setTimeout(()=>location.reload(),1500);}
-    }catch(e){toast('Undi tidak dihantar: '+errMsg(e)+'. Cuba tekan Hantar undi sekali lagi.');b.disabled=false;b.textContent='Hantar undi';$('#batal').disabled=false;}
+      const r=await api('castVote',dipilih.map(c=>c.id),token());
+      if(r.ok||r.dah){lsSet('undi_dah_'+DATA.sesi,'1');if(r.ok){fanfare(false);confetti(110);}s.classList.remove('buka');skrinSelesai(r.dah);}
+      else{toast(r.msg);balik();if(/ditutup/.test(r.msg))setTimeout(()=>location.reload(),1500);}
+    }catch(e){toast('Undi tidak dihantar: '+errMsg(e)+'. Cuba tekan Hantar undi sekali lagi.');balik();}
   };
 }
 function skrin(html){app.innerHTML='<div class="skrin">'+html+'</div>';}
@@ -355,7 +388,10 @@ function renderAdmin(d){
   const teks=d.calon.map(c=>c.nama+', '+c.jantina).join('\n');
   app.innerHTML='<div class="wrap"><h1 class="tajuk" style="margin-bottom:18px">Panel guru</h1>'+
   '<section class="panel"><h2>Status undian</h2><div class="rowf"><span class="status" id="st"></span>'+
-   '<span class="jml" id="jml">'+d.jumlah+'</span><span style="font-weight:800">undi dalam peti</span><button class="btn" id="seg">Kemas kini</button></div>'+
+   '<span class="jml" id="png">'+(d.pengundi||0)+'</span><span style="font-weight:800">murid dah mengundi</span>'+
+   '<span class="jml" id="jml" style="margin-left:8px">'+d.jumlah+'</span><span style="font-weight:800">pangkah dalam peti</span><button class="btn" id="seg">Kemas kini</button></div>'+
+   '<div class="rowf" style="margin-top:14px"><label for="maks" style="font-weight:800">Setiap murid boleh pangkah</label>'+
+   '<input id="maks" type="number" min="1" max="20" value="'+(d.maks||5)+'" style="width:90px"><span style="font-weight:800">nama</span><button class="btn" id="simpanMaks">Simpan had</button></div>'+
    '<div class="rowf" style="margin-top:14px"><button class="btn hantar" id="buka">Buka undian</button><button class="btn" id="tutup">Tutup undian</button>'+
    '<button class="btn bahaya" id="reset">Kosongkan semua undi</button></div></section>'+
   '<section class="panel"><h2>Calon</h2><label class="lbl" for="tajuk">Tajuk undian</label><input id="tajuk" value="'+esc(d.tajuk)+'">'+
@@ -365,8 +401,9 @@ function renderAdmin(d){
    '<div class="rowf" style="margin-top:12px"><button class="btn utama" id="simpan">Simpan calon</button><span style="font-weight:800" id="bilc">'+d.calon.length+' calon</span></div></section>'+
   '<section class="panel"><h2>Pautan</h2><label class="lbl">Untuk murid mengundi</label><div class="rowf"><div class="link">'+esc(APP_URL)+'</div><button class="btn" data-copy="'+esc(APP_URL)+'">Salin</button></div>'+
    '<label class="lbl">Untuk projektor (dedah pemenang)</label><div class="rowf"><div class="link">'+esc(APP_URL+'?page=papar')+'</div><button class="btn" data-copy="'+esc(APP_URL+'?page=papar')+'">Salin</button></div></section></div>';
-  const st=r=>{$('#st').className='status '+(r.buka?'buka':'tutup');$('#st').textContent=r.buka?'Dibuka':'Ditutup';$('#jml').textContent=r.jumlah;};
+  const st=r=>{$('#st').className='status '+(r.buka?'buka':'tutup');$('#st').textContent=r.buka?'Dibuka':'Ditutup';$('#jml').textContent=r.jumlah;if(r.pengundi!==undefined)$('#png').textContent=r.pengundi;};
   st(d);
+  $('#simpanMaks').onclick=async()=>{try{const r=await api('adminSetMaks',PIN,$('#maks').value);st(r);toast('Had disimpan: '+r.maks+' nama setiap murid');}catch(e){toast(errMsg(e));}};
   $('#seg').onclick=async()=>st(await api('getTotal'));
   $('#buka').onclick=async()=>{st(await api('adminSetOpen',PIN,true));toast('Undian dibuka');};
   $('#tutup').onclick=async()=>{st(await api('adminSetOpen',PIN,false));toast('Undian ditutup');};
@@ -386,12 +423,20 @@ function renderAdmin(d){
 }
 
 /* ================= PROJEKTOR: PETI UNDI & SURPRISE ================= */
-let pollT=null;
+let pollT=null,PAPAN=[],TERDEDAH={};
+function papanHtml(kini){
+  if(PAPAN.length<2)return '';
+  return '<div class="papan" id="papan">'+PAPAN.map(pl=>{
+    const lab=pl.no===1?'Juara':'Ke-'+pl.no,s=TERDEDAH[pl.no],j=pl.no===1?' juara':'';
+    if(!s)return '<div class="ptk kosong-s'+j+(pl.no===kini?' kini':'')+'"><span class="no">'+lab+'</span><span class="nm">?</span></div>';
+    return '<div class="ptk'+j+'" id="ptk'+pl.no+'"><span class="no">'+lab+'</span><span class="foto">'+avatar(s[0].jantina,s[0].nama)+'</span><span class="nm">'+esc(s.map(x=>x.nama).join(' & '))+'</span></div>';
+  }).join('')+'</div>';
+}
 function pagePapar(){loginScreen('Paparan projektor',renderMenunggu);}
 function renderMenunggu(d){
   app.innerHTML='<section class="pentas" id="stage"><h1 class="tajuk">'+esc(d.tajuk)+'</h1>'+
    '<div class="peti" id="peti">'+petiSvg('UNDI')+'</div>'+
-   '<div class="kiraan" aria-live="polite"><span id="jml">'+d.jumlah+'</span><small>undi dalam peti</small></div>'+
+   '<div class="kiraan" aria-live="polite"><span id="jml">'+(d.pengundi||0)+'</span><small>murid dah mengundi</small></div>'+
    '<div class="pilihan"><span>Dedahkan</span><div class="tapis" role="group" aria-label="Bilangan pemenang">'+
    '<button data-n="5" aria-pressed="true">Top 5</button><button data-n="3" aria-pressed="false">Top 3</button><button data-n="1" aria-pressed="false">Juara sahaja</button></div></div>'+
    '<button class="btn gelap besar" id="mula">Buka peti undi</button>'+
@@ -399,7 +444,7 @@ function renderMenunggu(d){
   let n=5;
   $$('[data-n]').forEach(b=>b.onclick=()=>{n=+b.dataset.n;$$('[data-n]').forEach(x=>x.setAttribute('aria-pressed',x===b));});
   clearInterval(pollT);
-  pollT=setInterval(async()=>{try{const t=await api('getTotal');const el=$('#jml');if(el&&+el.textContent<t.jumlah){el.textContent=t.jumlah;slipMasuk();}}catch(e){}},4000);
+  pollT=setInterval(async()=>{try{const t=await api('getTotal');const el=$('#jml');if(el&&+el.textContent<t.pengundi){el.textContent=t.pengundi;slipMasuk();}}catch(e){}},4000);
   $('#mula').onclick=()=>{audio();clearInterval(pollT);mulaSurprise(n);};
 }
 function slipMasuk(){const g=$('#slip-jatuh');if(!g)return;g.classList.remove('hidden','slip-jatuh');void g.getBoundingClientRect();g.classList.add('slip-jatuh');pop();}
@@ -412,16 +457,17 @@ async function mulaSurprise(n){
   const pool=r.hasil,top=ada[0].undi,juara=ada.filter(c=>c.undi===top),lain=ada.filter(c=>c.undi!==top),places=[];
   for(let k=Math.min(n-1,lain.length);k>=1;k--)places.push({no:k+1,c:[lain[k-1]]});
   places.push({no:1,c:juara});
+  PAPAN=places;TERDEDAH={};
 
   // peti digoncang, kemudian dibuka
   app.innerHTML='<section class="pentas" id="stage"><div class="peti goncang" id="peti">'+petiSvg('UNDI')+'</div><p class="taip" id="taip"></p></section>';
   for(let i=0;i<14;i++){drum();await sleep(90);}
   $('#peti').classList.remove('goncang');
-  await taip('Undian ditutup. '+r.jumlah+' undi dikira.',45);await sleep(1300);
+  await taip('Undian ditutup. '+r.pengundi+' murid telah mengundi.',45);await sleep(1300);
   await taip('Siapa paling banyak dipangkah?',55);await sleep(1300);
 
   for(let i=0;i<places.length;i++){
-    await dedah(places[i],pool,r.jumlah);
+    await dedah(places[i],pool,r.pengundi||r.jumlah);
     if(i<places.length-1)await nextBtn(places[i+1].no===1?'Dedahkan juara':'Tempat seterusnya');
   }
   await nextBtn('Tunjuk podium');
@@ -435,7 +481,7 @@ async function dedah(pl,pool,jumlah){
    (isJuara?'<div class="mahkota hidden" id="mk" aria-hidden="true">👑</div>':'')+
    '<div class="misteri" id="mis"><div class="dalam"><div class="muka">'+misteriSvg()+'</div><div class="muka belakang" id="blk"></div></div></div>'+
    '<div class="slip" id="slip"><div class="nama" id="nama">…</div><div class="petak">'+PANGKAH+'</div></div>'+
-   '<div class="undi-tag" id="ut" aria-live="polite"></div></section>';
+   '<div class="undi-tag" id="ut" aria-live="polite"></div>'+papanHtml(pl.no)+'</section>';
   const mis=$('#mis'),nama=$('#nama');
   await sleep(600);
   mis.classList.add('goncang');
@@ -450,9 +496,11 @@ async function dedah(pl,pool,jumlah){
     $('#ut').textContent='Seri, masing-masing '+c.undi+' undi';
   }else{
     $('#blk').innerHTML=avatar(c.jantina,c.nama);nama.textContent=c.nama;
-    $('#ut').textContent=c.undi+' undi, '+Math.round(c.undi/jumlah*100)+'% daripada semua undi';
+    $('#ut').textContent=c.undi+' undi, dipangkah oleh '+Math.round(c.undi/jumlah*100)+'% murid';
   }
   mis.classList.add('balik');$('#slip').classList.add('cop');hentak();
+  TERDEDAH[pl.no]=pl.c;
+  const pp=$('#papan');if(pp){pp.outerHTML=papanHtml(null);const b=$('#ptk'+pl.no);if(b)b.classList.add('baru');}
   if(isJuara){$('#mk').classList.remove('hidden');fanfare(true);burst(240);setTimeout(()=>confetti(280),400);}
   else{fanfare(false);burst(110);}
   await sleep(1100);
