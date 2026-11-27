@@ -318,7 +318,7 @@ async function pageUndi(){
   try{DATA=await api('getPublicData');}
   catch(e){return skrin('<div class="ilus">'+petiSvg('?')+'</div><h2>Halaman tak dapat dimuatkan</h2><p>'+esc(errMsg(e))+'</p><button class="btn utama" onclick="location.reload()">Muat semula</button>');}
   if(lsGet('undi_dah_'+DATA.sesi))return skrinSelesai(true);
-  if(!DATA.buka)return skrin('<div class="ilus">'+petiSvg('TUTUP')+'</div><h2>Peti undi belum dibuka</h2><p>Tunggu guru buka undian, kemudian tekan Muat semula.</p><button class="btn utama" onclick="location.reload()">Muat semula</button>');
+  if(!DATA.buka)return skrin('<div class="ilus">'+petiSvg('TUTUP')+'</div><h2>Peti undi belum dibuka</h2><p>Tunggu tukang tilik buka undian, kemudian tekan Muat semula.</p><button class="btn utama" onclick="location.reload()">Muat semula</button>');
   const m=MAKS();
   app.innerHTML='<div class="wrap"><h1 class="tajuk">'+esc(DATA.tajuk)+'</h1>'+
    '<p class="arahan">'+(m>1?'Pangkah sehingga '+m+' nama.':'Pangkah satu nama sahaja.')+' Undi tak boleh ditukar selepas dihantar.</p>'+
@@ -371,27 +371,27 @@ function barSahkan(){
 }
 function skrin(html){app.innerHTML='<div class="skrin">'+html+'</div>';}
 function skrinSelesai(dah){
-  skrin('<div class="ilus">'+JARI+'</div><h2>'+(dah?'Peranti ini sudah mengundi':'Undi dihantar')+'</h2><p>Jari dah bertanda. Pemenang akan diumumkan oleh guru nanti.</p>');
+  skrin('<div class="ilus">'+JARI+'</div><h2>'+(dah?'Peranti ini sudah mengundi':'Undi dihantar')+'</h2><p>Jari dah bertanda. Pemenang akan diumumkan oleh tukang tilik nanti.</p>');
 }
 
 /* ================= GURU ================= */
 let PIN='';
 function loginScreen(title,next){
-  skrin('<div class="ilus" style="width:min(170px,40vw)">'+petiSvg('GURU')+'</div><h2>'+title+'</h2>'+
-   '<form class="panel" id="f" style="width:min(360px,92vw);text-align:left"><label class="lbl" for="pin" style="margin-top:0">PIN guru</label>'+
+  skrin('<div class="ilus" style="width:min(170px,40vw)">'+petiSvg('TILIK')+'</div><h2>'+title+'</h2>'+
+   '<form class="panel" id="f" style="width:min(360px,92vw);text-align:left"><label class="lbl" for="pin" style="margin-top:0">PIN tukang tilik</label>'+
    '<input id="pin" type="password" inputmode="numeric" autocomplete="off"><button class="btn utama" style="width:100%;margin-top:12px" id="masuk">Masuk</button></form>');
   $('#f').onsubmit=async e=>{e.preventDefault();const p=$('#pin').value;$('#masuk').disabled=true;
     try{const d=await api('adminLogin',p);PIN=p;next(d);}catch(err){toast(errMsg(err)+'. Semak PIN dan cuba lagi.');$('#masuk').disabled=false;}};
   $('#pin').focus();
 }
-function pageAdmin(){loginScreen('Panel guru',renderAdmin);}
+function pageAdmin(){loginScreen('Panel tukang tilik',renderAdmin);}
 function renderAdmin(d){
   const teks=d.calon.map(c=>c.nama+', '+c.jantina).join('\n');
-  app.innerHTML='<div class="wrap"><h1 class="tajuk" style="margin-bottom:18px">Panel guru</h1>'+
+  app.innerHTML='<div class="wrap"><h1 class="tajuk" style="margin-bottom:18px">Panel tukang tilik</h1>'+
   '<section class="panel"><h2>Status undian</h2><div class="rowf"><span class="status" id="st"></span>'+
-   '<span class="jml" id="png">'+(d.pengundi||0)+'</span><span style="font-weight:800">murid dah mengundi</span>'+
+   '<span class="jml" id="png">'+(d.pengundi||0)+'</span><span style="font-weight:800">peserta bertuah dah mengundi</span>'+
    '<span class="jml" id="jml" style="margin-left:8px">'+d.jumlah+'</span><span style="font-weight:800">pangkah dalam peti</span><button class="btn" id="seg">Kemas kini</button></div>'+
-   '<div class="rowf" style="margin-top:14px"><label for="maks" style="font-weight:800">Setiap murid boleh pangkah</label>'+
+   '<div class="rowf" style="margin-top:14px"><label for="maks" style="font-weight:800">Setiap peserta bertuah boleh pangkah</label>'+
    '<input id="maks" type="number" min="1" max="20" value="'+(d.maks||5)+'" style="width:90px"><span style="font-weight:800">nama</span><button class="btn" id="simpanMaks">Simpan had</button></div>'+
    '<div class="rowf" style="margin-top:14px"><button class="btn hantar" id="buka">Buka undian</button><button class="btn" id="tutup">Tutup undian</button>'+
    '<button class="btn bahaya" id="reset">Kosongkan semua undi</button></div></section>'+
@@ -400,11 +400,11 @@ function renderAdmin(d){
    '<textarea id="senarai" rows="12" placeholder="Ahmad Danial, L&#10;Nur Aisyah, P&#10;Muhammad Irfan, L">'+esc(teks)+'</textarea>'+
    '<p class="nota">Tulis L atau P selepas koma. Boleh tampal terus dua lajur dari Excel atau Sheets. Tanpa L/P, nama dikira lelaki.</p>'+
    '<div class="rowf" style="margin-top:12px"><button class="btn utama" id="simpan">Simpan calon</button><span style="font-weight:800" id="bilc">'+d.calon.length+' calon</span></div></section>'+
-  '<section class="panel"><h2>Pautan</h2><label class="lbl">Untuk murid mengundi</label><div class="rowf"><div class="link">'+esc(APP_URL)+'</div><button class="btn" data-copy="'+esc(APP_URL)+'">Salin</button></div>'+
+  '<section class="panel"><h2>Pautan</h2><label class="lbl">Untuk peserta bertuah mengundi</label><div class="rowf"><div class="link">'+esc(APP_URL)+'</div><button class="btn" data-copy="'+esc(APP_URL)+'">Salin</button></div>'+
    '<label class="lbl">Untuk projektor (dedah pemenang)</label><div class="rowf"><div class="link">'+esc(APP_URL+'?page=papar')+'</div><button class="btn" data-copy="'+esc(APP_URL+'?page=papar')+'">Salin</button></div></section></div>';
   const st=r=>{$('#st').className='status '+(r.buka?'buka':'tutup');$('#st').textContent=r.buka?'Dibuka':'Ditutup';$('#jml').textContent=r.jumlah;if(r.pengundi!==undefined)$('#png').textContent=r.pengundi;};
   st(d);
-  $('#simpanMaks').onclick=async()=>{try{const r=await api('adminSetMaks',PIN,$('#maks').value);st(r);toast('Had disimpan: '+r.maks+' nama setiap murid');}catch(e){toast(errMsg(e));}};
+  $('#simpanMaks').onclick=async()=>{try{const r=await api('adminSetMaks',PIN,$('#maks').value);st(r);toast('Had disimpan: '+r.maks+' nama setiap peserta bertuah');}catch(e){toast(errMsg(e));}};
   $('#seg').onclick=async()=>st(await api('getTotal'));
   $('#buka').onclick=async()=>{st(await api('adminSetOpen',PIN,true));toast('Undian dibuka');};
   $('#tutup').onclick=async()=>{st(await api('adminSetOpen',PIN,false));toast('Undian ditutup');};
@@ -437,7 +437,7 @@ function pagePapar(){loginScreen('Paparan projektor',renderMenunggu);}
 function renderMenunggu(d){
   app.innerHTML='<section class="pentas" id="stage"><h1 class="tajuk">'+esc(d.tajuk)+'</h1>'+
    '<div class="peti" id="peti">'+petiSvg('UNDI')+'</div>'+
-   '<div class="kiraan" aria-live="polite"><span id="jml">'+(d.pengundi||0)+'</span><small>murid dah mengundi</small></div>'+
+   '<div class="kiraan" aria-live="polite"><span id="jml">'+(d.pengundi||0)+'</span><small>peserta bertuah dah mengundi</small></div>'+
    '<div class="pilihan"><span>Dedahkan</span><div class="tapis" role="group" aria-label="Bilangan pemenang">'+
    '<button data-n="5" aria-pressed="true">Top 5</button><button data-n="3" aria-pressed="false">Top 3</button><button data-n="1" aria-pressed="false">Juara sahaja</button></div></div>'+
    '<button class="btn gelap besar" id="mula">Buka peti undi</button>'+
@@ -454,7 +454,7 @@ function nextBtn(label){return new Promise(res=>{const b=document.createElement(
 async function mulaSurprise(n){
   let r;try{r=await api('getResults',PIN,true);}catch(e){toast(errMsg(e));return;}
   const ada=r.hasil.filter(c=>c.undi>0);
-  if(!ada.length){app.innerHTML='<section class="pentas"><div class="peti">'+petiSvg('KOSONG')+'</div><h2 class="taip">Peti undi masih kosong</h2><p style="font-weight:700">Buka undian di panel guru dan minta murid mengundi dahulu.</p><button class="btn utama" onclick="location.reload()">Kembali</button></section>';return;}
+  if(!ada.length){app.innerHTML='<section class="pentas"><div class="peti">'+petiSvg('KOSONG')+'</div><h2 class="taip">Peti undi masih kosong</h2><p style="font-weight:700">Buka undian di panel tukang tilik dan minta peserta bertuah mengundi dahulu.</p><button class="btn utama" onclick="location.reload()">Kembali</button></section>';return;}
   const pool=r.hasil,top=ada[0].undi,juara=ada.filter(c=>c.undi===top),lain=ada.filter(c=>c.undi!==top),places=[];
   for(let k=Math.min(n-1,lain.length);k>=1;k--)places.push({no:k+1,c:[lain[k-1]]});
   places.push({no:1,c:juara});
@@ -464,7 +464,7 @@ async function mulaSurprise(n){
   app.innerHTML='<section class="pentas" id="stage"><div class="peti goncang" id="peti">'+petiSvg('UNDI')+'</div><p class="taip" id="taip"></p></section>';
   for(let i=0;i<14;i++){drum();await sleep(90);}
   $('#peti').classList.remove('goncang');
-  await taip('Undian ditutup. '+r.pengundi+' murid telah mengundi.',45);await sleep(1300);
+  await taip('Undian ditutup. '+r.pengundi+' peserta bertuah telah mengundi.',45);await sleep(1300);
   await taip('Siapa paling banyak dipangkah?',55);await sleep(1300);
 
   for(let i=0;i<places.length;i++){
@@ -497,7 +497,7 @@ async function dedah(pl,pool,jumlah){
     $('#ut').textContent='Seri, masing-masing '+c.undi+' undi';
   }else{
     $('#blk').innerHTML=avatar(c.jantina,c.nama);nama.textContent=c.nama;
-    $('#ut').textContent=c.undi+' undi, dipangkah oleh '+Math.round(c.undi/jumlah*100)+'% murid';
+    $('#ut').textContent=c.undi+' undi, dipangkah oleh '+Math.round(c.undi/jumlah*100)+'% peserta bertuah';
   }
   mis.classList.add('balik');$('#slip').classList.add('cop');hentak();
   TERDEDAH[pl.no]=pl.c;
